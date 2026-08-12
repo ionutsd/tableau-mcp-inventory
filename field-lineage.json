@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-08-12T00:00:00Z",
+  "source": "workbook-inventory.json + live MCP calls (get-datasource-metadata, get-view, list-datasources)",
+  "notes": [
+    "Calculated fields and parameters are only reachable via get-datasource-metadata, which requires a PUBLISHED datasource. Only one published datasource exists on this site: 'Superstore Datasource'.",
+    "World Indicators has no published datasource (its data is embedded directly in the workbook as an extract), so its fields/calculations are not visible to any connected MCP tool.",
+    "The Superstore workbook -> Superstore Datasource link below is an INFERENCE (same name pattern, only datasource on the site). The connected MCP toolset has no 'workbook connections' tool, so this binding is not confirmed by the API.",
+    "Filters are not exposed by any connected MCP tool for either workbook. Sheet-level filter definitions live inside the workbook's .twb/.twbx XML, which requires downloading the workbook file directly (not available through this MCP toolset)."
+  ],
+  "workbooks": [
+    {
+      "id": "14f662f8-893c-4ce9-9e79-ca30bc633de0",
+      "name": "Superstore",
+      "views": [
+        "Overview",
+        "Product",
+        "Customers",
+        "Shipping",
+        "Performance",
+        "Commission Model",
+        "Order Details",
+        "Forecast",
+        "What If Forecast"
+      ],
+      "dataSources": [
+        {
+          "id": "c4b8ff96-635b-461d-9b94-d4eceffed124",
+          "name": "Superstore Datasource",
+          "linkConfidence": "inferred_not_confirmed",
+          "logicalTables": ["Orders", "People", "Returns"],
+          "calculatedFields": [
+            {
+              "name": "Profit Ratio",
+              "formula": "SUM([Profit])/SUM([Sales])",
+              "dataType": "REAL",
+              "role": "MEASURE",
+              "defaultAggregation": "AGG"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Top Customers",
+              "parameterType": "QUANTITATIVE_RANGE",
+              "dataType": "INTEGER",
+              "value": 5,
+              "min": 5,
+              "max": 20,
+              "step": 5
+            },
+            {
+              "name": "Profit Bin Size",
+              "parameterType": "QUANTITATIVE_RANGE",
+              "dataType": "INTEGER",
+              "value": 200,
+              "min": 50,
+              "max": 200,
+              "step": 50
+            }
+          ]
+        }
+      ],
+      "filters": "not_available_via_mcp"
+    },
+    {
+      "id": "659e5eb7-992a-4103-b7d8-dfd98452c517",
+      "name": "World Indicators",
+      "views": [
+        "Population",
+        "Health Indicators",
+        "Care Spend",
+        "Technology",
+        "Economy",
+        "Tourism",
+        "Business",
+        "Global Indicators"
+      ],
+      "dataSources": [],
+      "dataSourcesNote": "No published datasource found (list-datasources filtered by name returned none). Data is embedded in the workbook; not inspectable via get-datasource-metadata.",
+      "filters": "not_available_via_mcp"
+    }
+  ]
+}

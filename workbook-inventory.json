@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-08-12T00:00:00Z",
+  "site": {
+    "server": "https://10ax.online.tableau.com",
+    "siteName": "AI_Projects"
+  },
+  "notes": [
+    "Generated via Claude Code using the Tableau MCP tools (list-workbooks, get-workbook, search-content).",
+    "dataSourcesUsed and description are not exposed by the connected MCP toolset (no workbook-connections or full workbook-attributes tool available), so they are marked 'not_available_via_mcp'.",
+    "Run tableau_workbook_inventory.py for a complete export including data sources and descriptions via the Tableau REST/Metadata API directly."
+  ],
+  "totalWorkbooks": 2,
+  "workbooks": [
+    {
+      "id": "659e5eb7-992a-4103-b7d8-dfd98452c517",
+      "name": "World Indicators",
+      "project": "Samples",
+      "owner": "Tableau System Account",
+      "lastModified": "2026-08-11T11:23:02.844Z",
+      "viewCount": 8,
+      "views": [
+        "Population",
+        "Health Indicators",
+        "Care Spend",
+        "Technology",
+        "Economy",
+        "Tourism",
+        "Business",
+        "Global Indicators"
+      ],
+      "dataSourcesUsed": "not_available_via_mcp",
+      "description": "not_available_via_mcp",
+      "webpageUrl": "https://10ax.online.tableau.com/#/site/ai_projects/workbooks/2644800"
+    },
+    {
+      "id": "14f662f8-893c-4ce9-9e79-ca30bc633de0",
+      "name": "Superstore",
+      "project": "Samples",
+      "owner": "Tableau System Account",
+      "lastModified": "2026-08-11T11:23:00.597Z",
+      "viewCount": 9,
+      "views": [
+        "Overview",
+        "Product",
+        "Customers",
+        "Shipping",
+        "Performance",
+        "Commission Model",
+        "Order Details",
+        "Forecast",
+        "What If Forecast"
+      ],
+      "dataSourcesUsed": "not_available_via_mcp",
+      "description": "not_available_via_mcp",
+      "webpageUrl": "https://10ax.online.tableau.com/#/site/ai_projects/workbooks/2644799"
+    }
+  ]
+}
